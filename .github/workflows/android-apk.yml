@@ -19,16 +19,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Prepare project source
+        run: |
+          if [ -f VISION_X_Independent_Project_0.9.2.zip ]; then
+            unzip -oq VISION_X_Independent_Project_0.9.2.zip -d /tmp/visionx
+            cp -a /tmp/visionx/VISION_X_Full_Project/. .
+          fi
+          test -f settings.gradle || (echo "Project source is missing. Upload VISION_X_Independent_Project_0.9.2.zip to the repository root." && exit 1)
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
-        run: |
-          if [ ! -f settings.gradle ]; then
-            echo "Android project files are not yet present at repository root."
-            echo "Add/extract the VISION_X_Full_Project source archive, then rerun this workflow."
-            exit 1
-          fi
-          gradle --no-daemon clean :app:assembleDebug
+        run: gradle --no-daemon clean :app:assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
