@@ -26,8 +26,10 @@ jobs:
             cp -a /tmp/visionx/VISION_X_Full_Project/. .
           fi
           test -f settings.gradle || (echo "Project source is missing. Upload VISION_X_Independent_Project_0.9.3.zip to the repository root." && exit 1)
-      - name: Set up Gradle
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build debug APK
         run: gradle --no-daemon clean :app:assembleDebug
       - name: Upload APK
